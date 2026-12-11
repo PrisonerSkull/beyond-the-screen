@@ -1,0 +1,2 @@
+For a permanent References page background, put your MP4 here and name it references-background.mp4.
+The page also has a file picker for temporary in-browser selection.

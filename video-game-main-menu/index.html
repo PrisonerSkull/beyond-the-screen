@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b19">
+  <title>Beyond the Screen — Main Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="menu-screen" aria-label="Main menu">
+    <video class="background-video" id="backgroundVideo" autoplay muted loop playsinline poster="assets/background/background-reference.jpg">
+      <source src="assets/background/background.mp4" type="video/mp4">
+    </video>
+    <div class="background-fallback" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+
+    <section class="menu-content" id="menuContent">
+      <header class="heading">
+        <h1>BEYOND THE SCREEN</h1>
+        <p class="subtitle" data-en="AN INTERACTIVE MEDIA EXPERIENCE" data-fa="یک تجربهٔ رسانه‌ای تعاملی">AN INTERACTIVE MEDIA EXPERIENCE</p>
+      </header>
+
+      <nav class="menu-options" aria-label="Main menu options">
+        <button class="menu-button selected" type="button" data-action="play"
+          data-en="PLAY" data-fa="شروع بازی"><span class="pointer" aria-hidden="true">▶</span><span class="button-label">PLAY</span></button>
+        <button class="menu-button" type="button" data-action="continue"
+          data-en="CONTINUE" data-fa="ادامه"><span class="pointer" aria-hidden="true">▶</span><span class="button-label">CONTINUE</span></button>
+        <button class="menu-button" type="button" data-action="extra-content"
+          data-en="EXTRA CONTENT" data-fa="محتوای تکمیلی"><span class="pointer" aria-hidden="true">▶</span><span class="button-label">EXTRA CONTENT</span></button>
+        <button class="menu-button" type="button" data-action="references"
+          data-en="REFERENCES" data-fa="منابع"><span class="pointer" aria-hidden="true">▶</span><span class="button-label">REFERENCES</span></button>
+        <button class="menu-button" type="button" data-action="credits"
+          data-en="CREDITS" data-fa="عوامل سازنده"><span class="pointer" aria-hidden="true">▶</span><span class="button-label">CREDITS</span></button>
+        <button class="menu-button" type="button" data-action="settings"
+          data-en="SETTINGS" data-fa="تنظیمات"><span class="pointer" aria-hidden="true">▶</span><span class="button-label">SETTINGS</span></button>
+      </nav>
+    </section>
+
+    <div class="controls">
+      <div class="language-control" role="group" aria-label="Language">
+        <span class="language-name">ENGLISH</span>
+        <button class="switch language-switch" id="languageSwitch" type="button" role="switch" aria-checked="false" aria-label="Switch to Persian">
+          <span class="switch-thumb"></span>
+        </button>
+        <span class="language-name persian-word" lang="fa">فارسی</span>
+      </div>
+
+      <div class="sound-control">
+        <span class="sound-label" id="soundLabel">SOUND</span>
+        <button class="switch sound-switch is-on" id="soundSwitch" type="button" role="switch" aria-checked="true" aria-label="Sound on">
+          <span class="switch-thumb"></span>
+        </button>
+      </div>
+    </div>
+
+    <footer>PIXEL INTERACTIVE EXPERIENCE · 2026</footer>
+    <section id="noticeOverlay" class="notice-overlay" hidden aria-live="polite">
+      <div class="notice-card">
+        <div class="notice-copy">
+          <p id="notice-eyebrow">NOTICE</p>
+          <h2 id="notice-title">One moment</h2>
+          <p id="notice-text"></p>
+          <button id="notice-close" type="button">CLOSE</button>
+        </div>
+      </div>
+    </section>
+    <audio id="backgroundMusic" src="../audio/main-menu-music.mp3" autoplay loop preload="auto"></audio>
+    <audio id="clickSound" src="../audio/click.mp3" preload="auto"></audio>
+  </main>
+  <script src="../chapters/shared/preferences.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

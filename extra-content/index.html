@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1d">
+  <title>Extra Content — Beyond the Screen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Handjet:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="extra-page">
+  <header class="topbar">
+    <a class="home-button" href="../video-game-main-menu/index.html" aria-label="Return to main menu" title="Home">⌂</a>
+    <div class="top-actions">
+      <button id="language-button" type="button" aria-label="Switch language">EN</button>
+      <button id="sound-button" type="button" aria-label="Toggle all sound">♫</button>
+    </div>
+  </header>
+
+  <main class="extra-main">
+    <section id="selection-view" class="selection-view">
+      <div class="arcade-stage-frame">
+        <div class="arcade-stage" id="arcade-stage">
+          <video id="arcade-background" class="arcade-background" autoplay muted loop playsinline aria-label="Animated arcade scene">
+            <source src="assets/background/arcade-background.mp4" type="video/mp4">
+          </video>
+          <div id="background-fallback" class="background-fallback" hidden>
+            <span class="fallback-kicker">ARCADE BACKGROUND</span>
+            <span>Place <strong>arcade-background.mp4</strong> in<br>assets/background/</span>
+          </div>
+          <div class="stage-vignette" aria-hidden="true"></div>
+          <div id="machine-options" class="machine-options" aria-label="Choose an extra content section"></div>
+          <aside class="stage-caption">
+            <p data-en="A few more things to explore about video games. Choose an arcade machine to begin." data-fa="چند موضوع دیگر برای شناخت بازی‌های ویدیویی. برای شروع، یکی از دستگاه‌ها را انتخاب کنید.">A few more things to explore about video games. Choose an arcade machine to begin.</p>
+          </aside>
+        </div>
+      </div>
+      <p class="mobile-caption" data-en="A few more things to explore about video games. Choose an arcade machine to begin." data-fa="چند موضوع دیگر برای شناخت بازی‌های ویدیویی. برای شروع، یکی از دستگاه‌ها را انتخاب کنید.">A few more things to explore about video games. Choose an arcade machine to begin.</p>
+      <p class="selection-hint" data-en="SELECT A MACHINE TO READ" data-fa="برای مطالعه، یک دستگاه را انتخاب کنید">SELECT A MACHINE TO READ</p>
+    </section>
+
+    <section id="reader-view" class="reader-view" hidden aria-live="polite">
+      <div class="reader-heading">
+        <p id="reader-eyebrow" class="eyebrow">EXTRA CONTENT · 07</p>
+        <p id="reader-number" class="reader-number">07</p>
+        <h1 id="reader-title">HISTORY OF VIDEO GAMES</h1>
+      </div>
+      <section class="reading-panel">
+        <div class="reading-topline"><span id="reading-count" class="reading-count">01 / 03</span></div>
+        <div class="progress-track" aria-hidden="true"><span id="reading-progress"></span></div>
+        <p id="reading-text" class="reading-text"></p>
+        <p id="reading-source" class="reading-source"></p>
+        <div class="reader-actions">
+          <button id="back-to-arcade" class="secondary-button" type="button">← BACK TO ARCADE</button>
+          <div class="step-actions">
+            <button id="previous-button" class="secondary-button" type="button" disabled>← PREVIOUS</button>
+            <button id="next-button" class="primary-button" type="button">NEXT →</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <audio id="music" src="../audio/intro-song.mp3" autoplay loop preload="auto"></audio>
+  <audio id="click-sound" src="../audio/click.mp3" preload="auto"></audio>
+  <script src="../chapters/shared/preferences.js"></script>
+  <script src="config.js"></script>
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

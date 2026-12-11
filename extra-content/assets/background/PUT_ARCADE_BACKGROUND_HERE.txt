@@ -1,0 +1,11 @@
+UPLOAD THE ANIMATED ARCADE BACKGROUND HERE.
+
+Use this exact filename:
+  arcade-background.gif
+
+Put it in this folder:
+  extra-content/assets/background/
+
+The original artwork was described as 1340 x 688 pixels. The arcade stage
+preserves that aspect ratio and scales proportionally. Hotspot positions are
+percentage-based and can be calibrated in extra-content/config.js.

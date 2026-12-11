@@ -1,0 +1,4 @@
+Add your chapter-reading music to this folder and name the file exactly:
+chapters-song.mp3
+
+All six chapter reading pages will share this track.

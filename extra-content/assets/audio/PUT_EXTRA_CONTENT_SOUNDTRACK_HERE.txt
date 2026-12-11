@@ -1,0 +1,7 @@
+UPLOAD THE EXTRA-CONTENT BACKGROUND SOUNDTRACK HERE.
+
+Use this exact filename:
+  extra-content-music.mp3
+
+Put it in this folder. The Extra Content page loads this file automatically.
+The existing shared click sound continues to come from the main audio folder.

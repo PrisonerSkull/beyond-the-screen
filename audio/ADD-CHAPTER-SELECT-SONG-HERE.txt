@@ -1,0 +1,4 @@
+Add your chapter-selection music to this folder and name the file exactly:
+chapter-select-song.mp3
+
+The chapter-selection screen will use this track only.

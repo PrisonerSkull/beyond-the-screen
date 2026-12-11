@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101326"><title>Beyond the Screen — Introduction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Handjet:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<body>
+<main id="intro-screen" class="screen intro-screen" aria-label="Introduction">
+  <video id="scene-video" class="scene-video" autoplay muted loop playsinline><source src="assets/video/intro-bg.mp4" type="video/mp4"></video><div class="video-overlay"></div>
+  <header class="top-controls"><a id="home-button" class="icon-control" href="../video-game-main-menu/index.html" aria-label="Return to main menu" title="Home">⌂</a><div class="right-controls"><button id="language-button" class="text-control" type="button" aria-label="Switch language">EN</button><button id="sound-button" class="icon-control" type="button" aria-label="Toggle all sound" title="Sound">♫</button></div></header>
+  <div class="scene-content"><div class="character-stage"><img id="amyra-sprite" src="../amyra-smile.png" alt="Amyra, the narrator"></div></div>
+  <section id="dialogue-panel" class="dialogue-panel" aria-live="polite"><div id="speaker-name" class="speaker-name">AMYRA</div><p id="dialogue-text" class="dialogue-text"></p><button id="next-button" class="next-button" type="button" aria-label="Continue to next dialogue" title="Continue">➜</button></section>
+  <div id="progress" class="progress-indicator">01 / 10</div>
+</main>
+<audio id="click-sound" src="../audio/click.mp3" preload="auto"></audio><audio id="background-music" src="../audio/intro-song.mp3" autoplay loop preload="auto"></audio>
+<script src="../chapters/shared/preferences.js"></script><script src="script.js"></script></body></html>

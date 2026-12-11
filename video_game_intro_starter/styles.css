@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Handjet:wght@400;500;600&family=Pixelify+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --panel: rgba(15, 20, 42, .94);
+  --line: #6574a8;
+  --cyan: #a5d8ff;
+}
+* { box-sizing: border-box; }
+html, body { width: 100%; min-height: 100%; margin: 0; }
+body { background: #101326; color: #f7f8ff; overflow: hidden; }
+button { color: inherit; font: inherit; cursor: pointer; }
+.screen { position: relative; width: 100vw; height: 100dvh; overflow: hidden; }
+[hidden] { display: none !important; }
+
+.menu-screen {
+  display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 45%, #30365f 0%, #171a36 48%, #090b18 100%);
+}
+.menu-panel { text-align: center; padding: 2rem; }
+.eyebrow { color: #a5d8ff; letter-spacing: .18em; font: 16px 'Pixelify Sans', sans-serif; }
+.menu-panel h1 { font: clamp(2.5rem, 8vw, 6rem) 'Pixelify Sans', sans-serif; margin: 1rem 0 2.5rem; text-shadow: 4px 4px #542b80; }
+.menu-play { border: 2px solid #a5d8ff; background: #29385f; padding: 1rem 3rem; min-width: 190px; font: 24px 'Pixelify Sans', sans-serif; box-shadow: 5px 5px 0 #090b18; }
+.menu-play:hover { background: #3c507d; transform: translate(-1px,-1px); }
+
+.intro-screen { background: #101326; }
+.scene-video, .fallback-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scene-video { z-index: 0; }
+.fallback-background { z-index: 0; display: none; }
+.video-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(7,9,22,.55), rgba(7,9,22,.12) 45%, rgba(7,9,22,.55)); pointer-events: none; }
+.top-controls { position: absolute; z-index: 5; top: 18px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center; }
+.right-controls { display: flex; align-items: center; gap: 10px; }
+.icon-control, .text-control { border: 1px solid rgba(190,210,255,.55); background: rgba(13,18,39,.8); min-width: 44px; height: 42px; padding: 0 12px; font: 22px 'Pixelify Sans', sans-serif; }
+.text-control { font-size: 17px; min-width: 54px; }
+.icon-control:hover, .text-control:hover { background: #34446e; }
+.scene-content { position: absolute; z-index: 2; inset: 0 0 24% 0; display: flex; align-items: flex-end; justify-content: flex-start; padding-left: clamp(1rem, 7vw, 7rem); }
+.character-stage { height: min(74vh, 700px); width: min(38vw, 460px); display: flex; align-items: flex-end; justify-content: center; }
+.character-stage img { max-width: 100%; max-height: 100%; object-fit: contain; object-position: bottom; image-rendering: pixelated; }
+.dialogue-panel { position: absolute; z-index: 4; left: clamp(14px, 4vw, 58px); right: clamp(14px, 4vw, 58px); bottom: clamp(18px, 4vh, 42px); min-height: 190px; padding: 22px 76px 24px 28px; border: 2px solid var(--line); background: var(--panel); box-shadow: 7px 7px 0 rgba(0,0,0,.35); }
+.speaker-name { color: var(--cyan); font: 600 25px 'Pixelify Sans', sans-serif; margin-bottom: 12px; letter-spacing: .04em; }
+.dialogue-text { margin: 0; max-width: 1050px; font: 22px/1.55 'Geist Pixel', monospace; }
+.next-button { position: absolute; right: 20px; bottom: 17px; width: 48px; height: 48px; border: 0; background: transparent; color: #d7edff; font-size: 37px; animation: nudge 1s steps(2, end) infinite; }
+@keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+.progress-indicator { position: absolute; z-index: 4; right: 24px; bottom: 8px; color: #c3cbe3; font: 13px 'Pixelify Sans', sans-serif; opacity: .8; }
+
+/* Persian / RTL layout */
+.intro-screen[dir="rtl"] .scene-content { justify-content: flex-end; padding-left: 0; padding-right: clamp(1rem, 7vw, 7rem); }
+.intro-screen[dir="rtl"] .dialogue-panel { direction: rtl; text-align: right; padding: 22px 28px 24px 76px; }
+.intro-screen[dir="rtl"] .speaker-name { font-family: 'Rooyin', 'Handjet', sans-serif; }
+.intro-screen[dir="rtl"] .dialogue-text { font-family: 'Handjet', sans-serif; font-size: 30px; line-height: 1.45; }
+.intro-screen[dir="rtl"] .next-button { right: auto; left: 20px; transform: scaleX(-1); }
+.intro-screen[dir="rtl"] .progress-indicator { right: auto; left: 24px; }
+.intro-screen[dir="rtl"] .top-controls { direction: ltr; }
+
+@font-face {
+  font-family: 'Rooyin';
+  src: url('../RooyinFree-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@media (max-width: 700px) {
+  /* Stack the character stage and dialogue panel in one flow: no vertical gap. */
+  .intro-screen {
+    display: flex;
+    flex-direction: column;
+    padding: 64px 14px 14px;
+  }
+  .top-controls { top: 12px; left: 14px; right: 14px; }
+  .scene-content {
+    position: relative;
+    inset: auto;
+    z-index: 2;
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+    overflow: hidden;
+  }
+  .character-stage {
+    width: 68vw;
+    height: 100%;
+    max-height: 100%;
+    flex: 0 1 auto;
+  }
+  .character-stage img {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+  }
+  .dialogue-panel {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    z-index: 4;
+    width: 100%;
+    min-height: 175px;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 18px 58px 20px 18px;
+  }
+  .speaker-name { font-size: 21px; }
+  .dialogue-text { font-size: 17px; }
+  .next-button { right: 8px; bottom: 10px; }
+  .progress-indicator {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    align-self: flex-end;
+    margin: 4px 8px 0;
+  }
+  .intro-screen[dir="rtl"] .scene-content { padding-right: 0; justify-content: center; }
+  .intro-screen[dir="rtl"] .dialogue-panel { padding: 18px 18px 20px 58px; }
+  .intro-screen[dir="rtl"] .progress-indicator { right: auto; left: auto; }
+}
+
+@font-face { font-family: 'Rooyin'; src: url('../RooyinFree-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1d">
+  <title>Settings — Beyond the Screen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Handjet:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <video class="backdrop" autoplay muted loop playsinline aria-hidden="true"><source src="../video-game-main-menu/assets/background/background.mp4" type="video/mp4"></video>
+  <div class="backdrop-shade" aria-hidden="true"></div>
+  <header class="topbar"><a class="home-button" href="../video-game-main-menu/index.html" aria-label="Return to main menu" title="Home">⌂</a></header>
+  <main class="module-main">
+    <section class="module-panel">
+      <p class="eyebrow" data-en="PREFERENCES" data-fa="تنظیمات">PREFERENCES</p>
+      <h1 data-en="SETTINGS" data-fa="تنظیمات">SETTINGS</h1>
+      <p class="intro" data-en="Choose how Beyond the Screen is presented. Your preferences are saved automatically and shared across the experience." data-fa="نحوهٔ نمایش «آن‌سوی صفحه» را انتخاب کنید. تنظیمات شما به‌طور خودکار ذخیره می‌شوند و در بخش‌های مختلف تجربه به کار می‌روند.">Choose how Beyond the Screen is presented. Your preferences are saved automatically and shared across the experience.</p>
+
+      <div class="setting-row">
+        <div class="setting-copy"><h2 data-en="Interface language" data-fa="زبان رابط کاربری">Interface language</h2><p data-en="Switch between English and Persian." data-fa="میان زبان انگلیسی و فارسی جابه‌جا شوید.">Switch between English and Persian.</p></div>
+        <div class="switch-control">
+          <span class="switch-label language-label-en">ENGLISH</span>
+          <button id="language-toggle" class="setting-switch" type="button" role="switch" aria-checked="false" aria-label="Switch to Persian"><span class="switch-thumb"></span></button>
+          <span class="switch-label persian-word" lang="fa">فارسی</span>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-copy"><h2 data-en="Master sound" data-fa="صدای کلی">Master sound</h2><p data-en="Mute or enable all music and sound effects throughout the game." data-fa="تمام موسیقی و جلوه‌های صوتی بازی را به‌صورت کلی خاموش یا روشن کنید.">Mute or enable all music and sound effects throughout the game.</p></div>
+        <div class="switch-control">
+          <span id="master-off-label" class="switch-label">OFF</span>
+          <button id="master-toggle" class="setting-switch" type="button" role="switch" aria-checked="true" aria-label="Master sound on"><span class="switch-thumb"></span></button>
+          <span id="master-on-label" class="switch-label">ON</span>
+        </div>
+      </div>
+      <div class="setting-row volume-row">
+        <div class="setting-copy"><h2 data-en="Music volume" data-fa="بلندی صدای موسیقی">Music volume</h2><p data-en="Adjust background music from 0 to 100." data-fa="بلندی موسیقی پس‌زمینه را از ۰ تا ۱۰۰ تنظیم کنید.">Adjust background music from 0 to 100.</p></div>
+        <div class="volume-control"><input id="music-volume" type="range" min="0" max="100" step="1" value="42" aria-label="Music volume"><output id="volume-value" for="music-volume">42%</output></div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-copy"><h2 data-en="Sound effects" data-fa="جلوه‌های صوتی">Sound effects</h2><p data-en="Turn interface clicks and other sound effects on or off." data-fa="صدای کلیک‌های رابط کاربری و دیگر جلوه‌های صوتی را روشن یا خاموش کنید.">Turn interface clicks and other sound effects on or off.</p></div>
+        <div class="switch-control">
+          <span id="sfx-off-label" class="switch-label">OFF</span>
+          <button id="sfx-toggle" class="setting-switch" type="button" role="switch" aria-checked="true" aria-label="Sound effects on"><span class="switch-thumb"></span></button>
+          <span id="sfx-on-label" class="switch-label">ON</span>
+        </div>
+      </div>
+      <a class="back-link" href="../video-game-main-menu/index.html" data-en="← BACK TO MAIN MENU" data-fa="بازگشت به منوی اصلی ←">← BACK TO MAIN MENU</a>
+    </section>
+  </main>
+  <audio id="music" src="../audio/main-menu-music.mp3" autoplay loop preload="auto"></audio>
+  <audio id="click-sound" src="../audio/click.mp3" preload="auto"></audio>
+  <script src="../chapters/shared/preferences.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

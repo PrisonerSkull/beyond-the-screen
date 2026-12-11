@@ -1,0 +1,2 @@
+For permanent References page music, put your MP3 here and name it references-music.mp3.
+The page also has a file picker for temporary in-browser selection.

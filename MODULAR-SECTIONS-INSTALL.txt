@@ -1,0 +1,55 @@
+BEYOND THE SCREEN — MODULAR UPDATE INSTALLATION
+
+THIS IS A ONE-TIME CONNECTION UPDATE
+1. Extract/merge this package into your existing gameee main folder — the
+   folder that already contains chapters/, audio/ and video-game-main-menu/.
+2. Allow the included files to overwrite the matching files when prompted.
+3. Keep the existing chapter text, narrator sprites, loading screen, video and
+   audio assets that are not included in this update.
+4. For GitHub Pages, publish from the repository root and use the included root index.html. You can also open BEYOND THE SCREEN/index.html directly.
+
+AFTER INSTALLING
+These are independent modules. Future content updates can replace only the
+relevant module folder without replacing the whole game:
+  settings/
+  credits/
+  references/
+  extra-content/
+The main menu already links to all four folders.
+
+SETTINGS
+- Language: English/Persian toggle, shared across the game.
+- Master sound toggle: mutes both music and sound effects throughout the game.
+- Music: independent on/off toggle and persistent 0–100 volume slider.
+- Sound effects: independent on/off toggle.
+
+CREDITS
+Edit credits/credits-data.js to update project and development credits.
+The music/background acknowledgement card contains only the supplied track and
+background-asset lines.
+
+REFERENCES MEDIA
+Permanent MP4 background:
+  references/assets/background/references-background.mp4
+Shared MP3 soundtrack:
+  audio/chapter-select-song.mp3
+The References page also has file pickers for selecting MP4/MP3 files from a
+local device during the current visit. The 18 source titles link directly to
+their publisher, museum, institution or research pages.
+
+EXTRA CONTENT MEDIA
+Arcade visual background (MP4):
+  extra-content/assets/background/arcade-background.mp4
+Extra Content selection soundtrack (MP3):
+  audio/intro-song.mp3
+Extra Content reading soundtrack (MP3):
+  audio/chapters-song.mp3
+The arcade hotspots use percentage coordinates in the same 848 x 434 stage as
+the MP4. Video and controls scale together, avoiding separate viewport-based
+positioning. To recalibrate a machine hotspot, edit only:
+  extra-content/config.js
+
+AUDIO AUTOPLAY NOTE
+Each page attempts audible music autoplay and retries after the first ordinary
+user interaction if the browser blocks it. Browser autoplay rules cannot be
+overridden by page code.

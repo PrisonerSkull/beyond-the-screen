@@ -1,0 +1,59 @@
+BEYOND THE SCREEN — PROJECT LAUNCH
+
+GITHUB PAGES
+Publish from the main branch and select the repository root folder (/).
+The index.html file at the project root starts the loading screen and then opens the main menu.
+Upload the contents of this project folder to the repository root, not the enclosing ZIP folder.
+
+GitHub Pages entry point (also works when opened from the repository root):
+  index.html
+
+The original standalone loading screen is also available at:
+  BEYOND THE SCREEN/index.html
+
+GAME FLOW
+  Loading screen → Main menu → Introduction → Chapter selection → Chapters
+  Main menu → Extra Content / References / Credits / Settings
+
+MAIN MENU PROGRESS
+- PLAY starts the introduction from the beginning and resets chapter progress.
+- CONTINUE opens chapter selection after the introduction has been completed.
+- Chapter completion is saved in this browser using localStorage.
+- After Chapter 6, Amyra recommends the independent Extra Content sections.
+
+MODULAR SECTIONS
+The following modules are independent folders in the project root:
+  settings/       Language, independent music and sound-effects controls, and music volume
+  credits/        Project and development credits
+  references/     Research sources, clickable links and custom MP4/MP3 media
+  extra-content/  Three independent reading sections and arcade selection
+
+To update one section later, replace only its folder. The main menu routes are
+already connected. The shared preferences helper is located at:
+  chapters/shared/preferences.js
+
+MEDIA FILES
+- Visual backgrounds use MP4 video files.
+- Music tracks use MP3 audio files.
+- Arcade visual background:
+    extra-content/assets/background/arcade-background.mp4
+- Extra Content selection-menu soundtrack: audio/intro-song.mp3
+- Extra Content reading soundtrack (all three articles): audio/chapters-song.mp3
+- References background:
+    references/assets/background/references-background.mp4
+- References and Credits soundtrack: audio/chapter-select-song.mp3
+- The References page also includes file pickers for selecting MP4 and MP3
+  files from your device for the current browser visit.
+
+AUDIO PREFERENCES
+Settings stores language, independent music and sound-effects on/off choices,
+and music volume (0–100) in this browser. The in-game sound toggle is a master
+mute for both music and sound effects. Music attempts to autoplay on page load. Some browsers block
+unmuted autoplay until the visitor interacts with the page; the game retries
+when the first normal interaction occurs.
+
+FONTS
+English type uses Pixelify Sans for pixel-style interface accents and Geist Pixel for other English text.
+Persian titles use the included Rooyin font; Persian body copy uses Handjet.
+The Rooyin font files are in the project root and the relevant module CSS files
+load them locally.

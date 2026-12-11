@@ -1,0 +1,1 @@
+Upload Rooyin font here as Rooyin.woff2. See README.txt for .ttf/.otf alternatives.

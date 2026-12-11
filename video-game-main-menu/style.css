@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+
+:root {
+  --cyan: #45e6e9;
+  --cyan-bright: #79fbf5;
+  --white: #f7f8ff;
+  --deep: #080b19;
+  --persian-font: "Rooyin", "Vazirmatn", sans-serif;
+  --pixel-font: "Pixelify Sans", monospace;
+}
+
+@font-face {
+  font-family: "Rooyin";
+  src: url("assets/fonts/RooyinFree-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rooyin";
+  src: url("assets/fonts/RooyinFree-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; min-height: 100%; margin: 0; }
+body { background: var(--deep); color: var(--white); overflow: hidden; }
+
+.menu-screen {
+  position: relative;
+  isolation: isolate;
+  width: 100vw;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #080b19;
+  font-family: var(--pixel-font);
+}
+.background-video, .background-fallback, .shade {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+.background-video {
+  z-index: -3;
+  object-fit: cover;
+  object-position: center center;
+}
+.background-fallback {
+  z-index: -4;
+  background: url("assets/background/background-reference.jpg") center / cover no-repeat;
+}
+.shade {
+  z-index: -2;
+  background: linear-gradient(90deg, rgba(5,8,22,.80) 0%, rgba(5,8,22,.48) 43%, rgba(5,8,22,.14) 100%),
+              linear-gradient(0deg, rgba(5,8,22,.65), transparent 30%, rgba(5,8,22,.18));
+}
+
+.menu-content {
+  position: absolute;
+  left: clamp(32px, 7.3vw, 112px);
+  top: 50%;
+  transform: translateY(-53%);
+  width: min(460px, 43vw);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.heading { margin-bottom: clamp(24px, 4vh, 42px); }
+h1 {
+  margin: 0;
+  color: #fff;
+  font: 700 clamp(28px, 3.9vw, 54px)/1.02 var(--pixel-font);
+  letter-spacing: .025em;
+  text-shadow: 3px 3px 0 rgba(5,8,22,.8), 0 0 22px rgba(69,230,233,.16);
+  white-space: nowrap;
+}
+.subtitle {
+  margin: 13px 0 0 3px;
+  color: rgba(245,248,255,.88);
+  font: 500 clamp(12px, 1.25vw, 17px)/1.4 var(--pixel-font);
+  letter-spacing: .045em;
+}
+.menu-options {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(7px, 1.1vh, 13px);
+}
+.menu-button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,.86);
+  padding: 5px 12px 5px 0;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font: 600 clamp(17px, 1.7vw, 23px)/1.2 var(--pixel-font);
+  letter-spacing: .035em;
+  text-align: left;
+  transform-origin: left center;
+  transition: color .14s ease, transform .14s ease, text-shadow .14s ease;
+}
+.pointer {
+  width: 16px;
+  flex: 0 0 16px;
+  color: var(--cyan-bright);
+  opacity: 0;
+  transform: translateX(-7px);
+  transition: opacity .14s ease, transform .14s ease;
+  font-size: .75em;
+}
+.menu-button:hover, .menu-button:focus-visible, .menu-button.selected {
+  color: var(--cyan-bright);
+  transform: scale(1.09);
+  text-shadow: 0 0 13px rgba(69,230,233,.5);
+  outline: none;
+}
+.menu-button:hover .pointer, .menu-button:focus-visible .pointer, .menu-button.selected .pointer {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.controls {
+  position: absolute;
+  left: clamp(24px, 4vw, 56px);
+  right: clamp(24px, 4vw, 56px);
+  bottom: clamp(32px, 5vh, 54px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.language-control, .sound-control {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  pointer-events: auto;
+}
+.language-name, .sound-label {
+  color: #fff;
+  font: 500 13px/1 var(--pixel-font);
+  letter-spacing: .04em;
+  text-shadow: 0 1px 5px #050816;
+}
+.persian-word { font-family: var(--persian-font); font-size: 15px; }
+.switch {
+  position: relative;
+  width: 48px;
+  height: 25px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.38);
+  border-radius: 30px;
+  background: #101522;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
+}
+.switch.is-on { background: #13aeb9; border-color: #69f5ed; }
+.switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #f5ffff;
+  box-shadow: 0 1px 5px rgba(0,0,0,.45);
+  transition: transform .18s ease;
+}
+.switch.is-on .switch-thumb { transform: translateX(23px); }
+.switch:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+footer {
+  position: absolute;
+  bottom: 12px;
+  left: 0; right: 0;
+  text-align: center;
+  color: rgba(231,239,255,.55);
+  font: 400 10px/1.2 var(--pixel-font);
+  letter-spacing: .08em;
+  pointer-events: none;
+}
+
+/* Persian labels use the uploaded Rooyin font; title and footer stay English. */
+.menu-screen.is-persian .menu-content { direction: rtl; }
+.menu-screen.is-persian .menu-options { align-items: flex-start; }
+.menu-screen.is-persian .menu-button {
+  font-family: var(--persian-font);
+  font-size: clamp(19px, 1.9vw, 25px);
+  letter-spacing: 0;
+  text-align: right;
+  transform-origin: right center;
+}
+.menu-screen.is-persian .pointer { transform: translateX(7px); }
+.menu-screen.is-persian .menu-button:hover .pointer,
+.menu-screen.is-persian .menu-button:focus-visible .pointer,
+.menu-screen.is-persian .menu-button.selected .pointer { transform: translateX(0); }
+.menu-screen.is-persian .subtitle { font-family: var(--persian-font); letter-spacing: 0; }
+
+/* Narrow screens: center the menu and controls, and zoom/crop rather than stretch video. */
+@media (max-width: 700px) {
+  .background-video { object-fit: cover; object-position: 55% center; transform: scale(1.12); }
+  .background-fallback { background-position: 55% center; }
+  .shade {
+    background: linear-gradient(180deg, rgba(5,8,22,.38), rgba(5,8,22,.48) 45%, rgba(5,8,22,.68)),
+                linear-gradient(90deg, rgba(5,8,22,.2), rgba(5,8,22,.2));
+  }
+  .menu-content {
+    left: 50%; top: 47%;
+    transform: translate(-50%, -50%);
+    width: min(88vw, 390px);
+    align-items: center;
+    text-align: center;
+  }
+  .heading { text-align: center; margin-bottom: 27px; }
+  h1 { font-size: clamp(39px, 11vw, 56px); }
+  .subtitle { margin-left: 0; font-size: 12px; }
+  .menu-options { align-items: center; gap: 8px; }
+  .menu-button {
+    justify-content: center;
+    font-size: 19px;
+    min-height: 36px;
+    transform-origin: center;
+  }
+  .menu-screen.is-persian .menu-options { align-items: center; }
+  .menu-screen.is-persian .menu-button { justify-content: center; font-size: 21px; transform-origin: center; }
+  .controls {
+    left: 50%; right: auto; bottom: 48px;
+    transform: translateX(-50%);
+    flex-direction: column;
+    gap: 13px;
+  }
+  footer { bottom: 13px; font-size: 9px; }
+}
+@media (max-height: 600px) and (min-width: 701px) {
+  .menu-content { top: 48%; }
+  .heading { margin-bottom: 14px; }
+  .menu-options { gap: 3px; }
+  .menu-button { min-height: 29px; }
+  .controls { bottom: 25px; }
+}
+
+.notice-overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgba(3,7,18,.86);backdrop-filter:blur(7px)}
+.notice-card{width:min(560px,95vw);display:grid;grid-template-columns:1fr;align-items:center;gap:0;padding:clamp(20px,4vw,38px);background:linear-gradient(135deg,rgba(19,35,69,.98),rgba(7,14,32,.98));border:2px solid rgba(132,177,220,.55);box-shadow:9px 9px 0 rgba(0,0,0,.4)}
+.notice-copy p{font:17px/1.7 'Geist Pixel',monospace;color:#e8efff}
+.notice-copy h2{font:clamp(25px,4vw,40px) 'Pixelify Sans',sans-serif;color:#fff;margin:7px 0 12px}
+.notice-copy #notice-eyebrow{font:14px 'Pixelify Sans',sans-serif;color:#73e8f0;letter-spacing:.1em}
+.notice-copy button{border:1px solid #73e8f0;background:#193b59;padding:12px 22px;font:14px 'Pixelify Sans',sans-serif}
+.menu-screen.is-persian .notice-copy{text-align:right;direction:rtl}
+.menu-screen.is-persian .notice-copy h2,.menu-screen.is-persian .notice-copy button{font-family:var(--persian-font)}
+.menu-screen.is-persian .notice-copy p{font-family:var(--persian-font);font-size:23px}
+@media(max-width:700px){.notice-card{grid-template-columns:1fr;text-align:center;max-height:90vh;overflow:auto}.notice-copy{text-align:center!important}.menu-content{width:min(94vw,460px)}h1{font-size:clamp(27px,8.5vw,43px)}}
+
+.notice-overlay[hidden]{display:none!important}

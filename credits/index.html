@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1d">
+  <title>Credits — Beyond the Screen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Handjet:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <video class="backdrop" autoplay muted loop playsinline aria-hidden="true"><source src="../video-game-main-menu/assets/background/background.mp4" type="video/mp4"></video>
+  <div class="backdrop-shade" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="home-button" href="../video-game-main-menu/index.html" aria-label="Return to main menu" title="Home">⌂</a>
+    <div class="top-actions"><button id="language-button" type="button" aria-label="Switch language">EN</button><button id="sound-button" type="button" aria-label="Toggle all sound">♫</button></div>
+  </header>
+  <main class="credits-main">
+    <header class="credits-heading">
+      <p class="eyebrow" data-en="BEYOND THE SCREEN" data-fa="آن‌سوی صفحه">BEYOND THE SCREEN</p>
+      <h1 data-en="CREDITS" data-fa="عوامل سازنده">CREDITS</h1>
+      <p data-en="The people, work and resources behind this experience." data-fa="افراد، تلاش‌ها و منابعی که در شکل‌گیری این تجربه نقش داشته‌اند.">The people, work and resources behind this experience.</p>
+    </header>
+    <section id="credits-list" class="credits-list" aria-label="Project credits"></section>
+    <a class="back-link" href="../video-game-main-menu/index.html" data-en="← BACK TO MAIN MENU" data-fa="بازگشت به منوی اصلی ←">← BACK TO MAIN MENU</a>
+  </main>
+  <audio id="music" src="../audio/chapter-select-song.mp3" autoplay loop preload="auto"></audio>
+  <audio id="click-sound" src="../audio/click.mp3" preload="auto"></audio>
+  <script src="../chapters/shared/preferences.js"></script>
+  <script src="credits-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Extra Content soundtrack routing is configured in extra-content/script.js:
+  ../audio/intro-song.mp3     arcade-selection screen
+  ../audio/chapters-song.mp3  article reader
+
+Both MP3 files are stored in the central audio/ folder. The former
+extra-content/assets/audio/extra-content-music.mp3 file is no longer used.
